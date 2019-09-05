@@ -18,11 +18,29 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="profile" href="https://gmpg.org/xfn/11">
 
+
+        <!-- Bootstrap Core CSS -->
+        <link href="<?php bloginfo( 'stylesheet_directory' ); ?>/assets/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- FontAwesome Icons-->
+        <link href="<?php bloginfo( 'stylesheet_directory' ); ?>/assets/css/font-awesome/css/font-awesome.min.css"
+            rel="stylesheet">
+
+        <!-- Google Fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Raleway:400,700&display=swap" rel="stylesheet">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
         <?php wp_head(); ?>
+
+        <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!--[if lt IE 9]>
+      	<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      	<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    	<![endif]-->
     </head>
 
     <body <?php body_class(); ?>>
-        <div id="page" class="site">
+        <div id=" page" class="site">
             <a class="skip-link screen-reader-text"
                 href="#content"><?php esc_html_e( 'Skip to content', 'bootstrap2wordpress' ); ?></a>
 
