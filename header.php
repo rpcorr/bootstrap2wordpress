@@ -12,47 +12,60 @@
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
-<head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="profile" href="https://gmpg.org/xfn/11">
 
-	<?php wp_head(); ?>
-</head>
+    <head>
+        <meta charset="<?php bloginfo( 'charset' ); ?>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="profile" href="https://gmpg.org/xfn/11">
 
-<body <?php body_class(); ?>>
-<div id="page" class="site">
-	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'bootstrap2wordpress' ); ?></a>
+        <?php wp_head(); ?>
+    </head>
 
-	<header id="masthead" class="site-header">
-		<div class="site-branding">
-			<?php
-			the_custom_logo();
-			if ( is_front_page() && is_home() ) :
-				?>
-				<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
-				<?php
-			else :
-				?>
-				<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-				<?php
-			endif;
-			$bootstrap2wordpress_description = get_bloginfo( 'description', 'display' );
-			if ( $bootstrap2wordpress_description || is_customize_preview() ) :
-				?>
-				<p class="site-description"><?php echo $bootstrap2wordpress_description; /* WPCS: xss ok. */ ?></p>
-			<?php endif; ?>
-		</div><!-- .site-branding -->
+    <body <?php body_class(); ?>>
+        <div id="page" class="site">
+            <a class="skip-link screen-reader-text"
+                href="#content"><?php esc_html_e( 'Skip to content', 'bootstrap2wordpress' ); ?></a>
 
-		<nav id="site-navigation" class="main-navigation">
-			<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e( 'Primary Menu', 'bootstrap2wordpress' ); ?></button>
-			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'menu-1',
-				'menu_id'        => 'primary-menu',
-			) );
+            <!-- HEADER
+        	========================================== -->
+            <header class="site-header" role="banner">
+
+                <!-- NAV BAR
+				========================================== -->
+                <div class="navbar-wrapper">
+
+                    <div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+
+                        <div class="container">
+                            <div class="navbar-header">
+                                <button type="button" class="navbar-toggle" data-toggle="collapse"
+                                    data-target=".navbar-collapse">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                                <!-- navbar-toggle makes the menu responsive -->
+                                <a href="/" class="navbar-brand"><img src="assets/img/logo.png"
+                                        alt="Bootstrap to WordPress"></a>
+                            </div><!-- navbar-header -->
+
+                            <?php
+				wp_nav_menu( array (
+				
+				'theme_location' 	=> 'menu-1',
+				'container' 		=> 'nav',
+				'container_class' 	=> 'navbar-collapse collapse',
+				'menu_class' 		=> 'nav navbar-nav navbar-right'
+				
+			 )); 
 			?>
-		</nav><!-- #site-navigation -->
-	</header><!-- #masthead -->
+                        </div><!-- container -->
+                    </div><!-- navbar -->
 
-	<div id="content" class="site-content">
+                </div><!-- navbar-wrapper -->
+
+            </header>
+
+
+            <div id="content" class="site-content">
