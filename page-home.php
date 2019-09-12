@@ -321,86 +321,26 @@ get_header();
 
                 <h2>What people are Saying About Brad</h2>
 
-                <!--TESTIMONIAL-->
-                <div class="row testimonial">
-                    <div class="col-sm-4">
-                        <img src="<?php bloginfo('stylesheet_directory'); ?>/assets/img/brennan.jpg" alt="Brennan">
-                    </div><!-- end col -->
-                    <div class="col-sm-8">
-                        <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a
-                            placerat leo. Etiam bibendum euismod facilisis. Nullam gravida, nibh in vehicula
-                            faucibus, sem arcu tempus erat, a porttitor quam lectus nec augue. In nec diam eget
-                            ex malesuada faucibus. Fusce hendrerit nibh quis enim tempus ornare a nec ante.
-                            Donec in ipsum a tortor vehicula bibendum eu sit amet orci. Curabitur quis cursus
-                            diam, sed lacinia tellus. Duis placerat tempus sem id volutpat. Aenean in eros elit.
-                            Duis sed erat tortor. Cras a sollicitudin nisi. Aenean consequat neque purus, ut
-                            cursus nunc tempor ut. Integer sagittis tristique gravida. Vestibulum et orci risus.
-                            <cite>&mdash; Brennan, graduate of all Brad's courses</cite>
-                        </blockquote>
-                    </div><!-- end col -->
-                </div><!-- row -->
+                <?php $loop = new WP_Query(array('post_type' => 'testimonial', 'orderby' => 'post_id', 'order' => 'ASC')); ?>
+
+                <?php while( $loop->have_posts() ) : $loop->the_post(); ?>
 
                 <!--TESTIMONIAL-->
                 <div class="row testimonial">
                     <div class="col-sm-4">
-                        <img src="<?php bloginfo('stylesheet_directory'); ?>/assets/img/ben.png"
-                            alt="Illustration of a man with a moustache">
+                        <?php   if (has_post_thumbnail()) {
+                                    the_post_thumbnail();
+                                }
+                        ?>
                     </div><!-- end col -->
                     <div class="col-sm-8">
-                        <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a
-                            placerat leo. Etiam bibendum euismod facilisis. Nullam gravida, nibh in vehicula
-                            faucibus, sem arcu tempus erat, a porttitor quam lectus nec augue. In nec diam eget
-                            ex malesuada faucibus. Fusce hendrerit nibh quis enim tempus ornare a nec ante.
-                            Donec in ipsum a tortor vehicula bibendum eu sit amet orci. Curabitur quis cursus
-                            diam, sed lacinia tellus. Duis placerat tempus sem id volutpat. Aenean in eros elit.
-                            Duis sed erat tortor. Cras a sollicitudin nisi. Aenean consequat neque purus, ut
-                            cursus nunc tempor ut. Integer sagittis tristique gravida. Vestibulum et orci risus.
-                            <cite>&mdash; Ben, graduate of Build a website from Scratch with HTML &amp;
-                                CSS</cite>
+                        <blockquote><?php the_content(); ?>
+                            <cite>&mdash; <?php the_title(); ?></cite>
                         </blockquote>
                     </div><!-- end col -->
                 </div><!-- row -->
 
-                <!--TESTIMONIAL-->
-                <div class="row testimonial">
-                    <div class="col-sm-4">
-                        <img src="<?php bloginfo('stylesheet_directory'); ?>/assets/img/aj.png"
-                            alt="Illustration of a man with a beard">
-                    </div><!-- end col -->
-                    <div class="col-sm-8">
-                        <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a
-                            placerat leo. Etiam bibendum euismod facilisis. Nullam gravida, nibh in vehicula
-                            faucibus, sem arcu tempus erat, a porttitor quam lectus nec augue. In nec diam eget
-                            ex malesuada faucibus. Fusce hendrerit nibh quis enim tempus ornare a nec ante.
-                            Donec in ipsum a tortor vehicula bibendum eu sit amet orci. Curabitur quis cursus
-                            diam, sed lacinia tellus. Duis placerat tempus sem id volutpat. Aenean in eros elit.
-                            Duis sed erat tortor. Cras a sollicitudin nisi. Aenean consequat neque purus, ut
-                            cursus nunc tempor ut. Integer sagittis tristique gravida. Vestibulum et orci risus.
-                            <cite>&mdash; AJ, graduate of Code a Responsive Website with Bootstrap 3</cite>
-                        </blockquote>
-                    </div><!-- end col -->
-                </div><!-- row -->
-
-                <!--TESTIMONIAL-->
-                <div class="row testimonial">
-                    <div class="col-sm-4">
-                        <img src="<?php bloginfo('stylesheet_directory'); ?>/assets/img/ernest.png"
-                            alt="Illustration of a man with a goatee">
-                    </div><!-- end col -->
-                    <div class="col-sm-8">
-                        <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a
-                            placerat leo. Etiam bibendum euismod facilisis. Nullam gravida, nibh in vehicula
-                            faucibus, sem arcu tempus erat, a porttitor quam lectus nec augue. In nec diam eget
-                            ex malesuada faucibus. Fusce hendrerit nibh quis enim tempus ornare a nec ante.
-                            Donec in ipsum a tortor vehicula bibendum eu sit amet orci. Curabitur quis cursus
-                            diam, sed lacinia tellus. Duis placerat tempus sem id volutpat. Aenean in eros elit.
-                            Duis sed erat tortor. Cras a sollicitudin nisi. Aenean consequat neque purus, ut
-                            cursus nunc tempor ut. Integer sagittis tristique gravida. Vestibulum et orci risus.
-                            <cite>&mdash; Ernest, graduate of Code Dynamic Websites with PHP</cite>
-                        </blockquote>
-                    </div><!-- end col -->
-                </div><!-- row -->
-
+                <?php endwhile; ?>
             </div><!-- col -->
         </div><!-- row -->
     </div> <!-- container -->
