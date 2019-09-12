@@ -32,6 +32,9 @@ $features_section_body  = get_field('features_section_body');
 $project_feature_title  = get_field('project_feature_title');
 $project_feature_body   = get_field('project_feature_body');
 
+$video_featurette_title = get_field('video_featurette_title');
+$youtube_video_id       = get_field('youtube_video_id');
+
 
 
 get_header();
@@ -232,9 +235,9 @@ get_header();
     <div class="container">
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2">
-                <h2>Watch the Course Introduction</h2>
-                <iframe width="100%" height="415" src="//www.youtube.com/embed/q-mJJsnOHew" frameborder="0"
-                    allowfullscreen></iframe>
+                <h2><?php echo $video_featurette_title; ?></h2>
+                <iframe width="100%" height="415" src="//www.youtube.com/embed/<?php echo $youtube_video_id ?>"
+                    frameborder="0" allowfullscreen></iframe>
             </div><!-- col -->
         </div><!-- row -->
     </div><!-- container -->
