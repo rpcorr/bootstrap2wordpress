@@ -26,7 +26,7 @@
                     </div><!-- end col -->
                 </div><!-- row -->
 
-                <?php endwhile; wp_reset_query(); ?>
+                <?php endwhile; wp_reset_postdata(); ?>
             </div><!-- col -->
         </div><!-- row -->
     </div> <!-- container -->

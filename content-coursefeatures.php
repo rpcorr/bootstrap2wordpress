@@ -42,7 +42,7 @@
                 <h4><?php the_title(); ?></h4>
             </div> <!-- col -->
 
-            <?php endwhile;  wp_reset_query(); ?>
+            <?php endwhile;  wp_reset_postdata(); ?>
 
         </div><!-- row -->
     </div><!-- container -->

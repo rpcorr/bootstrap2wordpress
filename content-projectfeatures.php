@@ -29,7 +29,7 @@ $project_feature_body   = get_field('project_feature_body');
                 <p><?php the_content(); ?></p>
             </div><!-- end col -->
 
-            <?php endwhile; wp_reset_query(); ?>
+            <?php endwhile; wp_reset_postdata(); ?>
 
         </div><!-- row -->
     </div><!-- container -->
