@@ -64,7 +64,7 @@
                                     <span class="icon-bar"></span>
                                 </button>
                                 <!-- navbar-toggle makes the menu responsive -->
-                                <a href="/" class="navbar-brand"><img
+                                <a href="<?php echo home_url(); ?>" class="navbar-brand"><img
                                         src="<?php bloginfo( 'stylesheet_directory' ); ?>/assets/img/logo.png"
                                         alt="Bootstrap to WordPress"></a>
                             </div><!-- navbar-header -->

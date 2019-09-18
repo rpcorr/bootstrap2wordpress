@@ -32,7 +32,8 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-3">
-                <p><a href="/"><img src="<?php bloginfo( 'stylesheet_directory' ); ?>/assets/img/logo.png"
+                <p><a href="<?php echo home_url(); ?>"><img
+                            src="<?php bloginfo( 'stylesheet_directory' ); ?>/assets/img/logo.png"
                             alt="Bootstrap to WordPress"></a></p>
             </div><!-- end col -->
             <div class="col-sm-6">
