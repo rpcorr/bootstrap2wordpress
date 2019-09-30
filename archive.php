@@ -10,20 +10,22 @@
 get_header();
 ?>
 
-	<div id="primary" class="content-area">
-		<main id="main" class="site-main">
+<?php if ( have_posts() ) : ?>
 
-		<?php if ( have_posts() ) : ?>
+<section class="feature-image feature-image-default-alt" data-type="background" data-speed="2">
 
-			<header class="page-header">
-				<?php
+    <?php
 				the_archive_title( '<h1 class="page-title">', '</h1>' );
-				the_archive_description( '<div class="archive-description">', '</div>' );
+				the_archive_description( '<small class="archive-description">', '</small>' );
 				?>
-			</header><!-- .page-header -->
+</section>
 
-			<?php
-			/* Start the Loop */
+<div class="container">
+    <div id="primary" class="row">
+        <main id="content" class="col-sm-8">
+
+
+            <?php			/* Start the Loop */
 			while ( have_posts() ) :
 				the_post();
 
@@ -44,10 +46,19 @@ get_header();
 
 		endif;
 		?>
+        </main>
+        <!--#content -->
 
-		</main><!-- #main -->
-	</div><!-- #primary -->
+        <!-- SIDEBAR
+		===============================   -->
+        <aside class="col-sm-4">
+            <?php get_sidebar(); ?>
+        </aside>
+    </div>
+    <!--#primary -->
+</div>
+<!-- .container -->
 
 <?php
-get_sidebar();
+
 get_footer();

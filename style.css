@@ -505,6 +505,12 @@ blockquote cite {
 blockquote:before {
   display: none;
 }
+
+.feature-image small {
+  text-align: center;
+  color: white;
+  font-size: 18pt;
+}
 /* === HERO === */
 
 #hero {
@@ -621,7 +627,6 @@ section h3 {
 }
 
 .feature-image h1 {
-  display: table-cell;
   vertical-align: middle;
   text-align: center;
   color: white;

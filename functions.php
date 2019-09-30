@@ -167,3 +167,12 @@ function new_excerpt_more($more) {
 	return '... <a class="moretag" href="' . get_permalink( $post->ID) . '"> continue reading  &raquo;</a>';
 }
 add_filter( 'excerpt_more', 'new_excerpt_more');
+
+//remove the category prefixes
+function prefix_category_title( $title ) {
+    if ( is_category() ) {
+        $title = single_cat_title( '', false );
+    }
+    return $title;
+}
+add_filter( 'get_the_archive_title', 'prefix_category_title' );
