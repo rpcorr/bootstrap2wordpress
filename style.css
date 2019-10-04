@@ -45,6 +45,13 @@ Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
 ## Menus
 --------------------------------------------------------------*/
 
+/* highlights current menu */
+.current-menu-item a,
+.current-page-ancestor a,
+.current-post-ancestor a {
+  color: white !important;
+}
+
 /* Small menu. */
 .menu-toggle,
 .main-navigation.toggled ul {
