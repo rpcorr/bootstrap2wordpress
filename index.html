@@ -14,7 +14,67 @@
     <link rel="stylesheet" href="assets/fonts/flaticon.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="blog">
+    <div id="top-navigation">
+      <div class="container">
+        <div class="row justify-content-end">
+          <div class="col-md-6">
+            <nav class="main-menu">
+              <ul
+                class="top-menu d-flex flex-row navigation justify-content-end list-unstyled"
+              >
+                <li class="menu-item"><a href="index.html">Home</a></li>
+                <li class="menu-item menu-item-has-children">
+                  <a href="blog.html">Blog</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="index.html">Single Post</a>
+                    </li>
+                    <li class="menu-item"><a href="index.html">Widgets</a></li>
+                    <li class="menu-item"><a href="index.html">Contact</a></li>
+                    <li class="menu-item menu-item-has-children">
+                      <a href="index.html">Blog</a>
+                      <ul class="sub-menu">
+                        <li class="menu-item">
+                          <a href="index.html">Blog</a>
+                        </li>
+                        <li class="menu-item">
+                          <a href="index.html">FAQ</a>
+                        </li>
+                        <li class="menu-item">
+                          <a href="index.html">Contact</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item"><a href="widgets.html">Widgets</a></li>
+                <li class="menu-item"><a href="contact.html">Contact</a></li>
+                <li class="menu-item special-menu">
+                  <a href="join.html">Join</a>
+                </li>
+              </ul>
+            </nav>
+
+            <button type="button" class="navbar-open">
+              <i class="mobile-nav-toggler flaticon flaticon-menu"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+          <div class="menu-backdrop"></div>
+          <div class="close-btn">
+            <i class="flaticon flaticon-close"></i>
+          </div>
+          <nav>
+            <ul class="navigation clearfix"></ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
     <script src="assets/js/bootstrap.min.js"></script>
     <script src="assets/js/jquery-3.7.1.min.js"></script>
     <script src="assets/js/main-script.js"></script>
