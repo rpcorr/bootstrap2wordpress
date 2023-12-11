@@ -44,6 +44,10 @@ a:hover {
   margin: 0;
 }
 
+.spacer {
+  margin: 75px 0;
+}
+
 /* HEADINGS */
 h1,
 h2,
@@ -755,6 +759,87 @@ article.post {
   font-size: 1.2rem;
   font-weight: 500;
   color: var(--color-pink);
+}
+
+.text-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 335px;
+  padding: 35px 30px 100px;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.15);
+}
+
+.text-card h4,
+.text-card p {
+  color: #fff;
+}
+
+.text-card p {
+  font-size: 0.9rem;
+}
+
+.text-card .overlay {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(130deg, #f2994a 0%, #eb5757 100%);
+}
+
+.text-card.style-1 .overlay {
+  background: linear-gradient(130deg, #f2994a 0%, #eb5757 100%);
+}
+
+.text-card.style-2 .overlay {
+  background: linear-gradient(130deg, #56ccf2 0%, #2f80ed 100%);
+}
+
+.text-card.style-3 .overlay {
+  background: linear-gradient(130deg, #6fcf97 0%, #219653 100%);
+}
+
+.text-card .overlay-image img {
+  width: 100%;
+  height: auto;
+  opacity: 0.5;
+}
+
+.text-card .overlay-image {
+  position: absolute;
+  transform: rotate(-15deg);
+  -webkit-transform: rotate(-15deg);
+  -moz-transform: rotate(-15deg);
+  -ms-transform: rotate(-15deg);
+  -o-transform: rotate(-15deg);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  overflow: hidden;
+  width: 65%;
+  right: -15%;
+  bottom: -15%;
+  transition: var(--transition-dur);
+  -webkit-transition: var(--transition-dur);
+  -moz-transition: var(--transition-dur);
+  -ms-transition: var(--transition-dur);
+  -o-transition: var(--transition-dur);
+}
+
+.text-card:hover .overlay-image {
+  transform: rotate(-18deg);
+  -webkit-transform: rotate(-18deg);
+  -moz-transform: rotate(-18deg);
+  -ms-transform: rotate(-18deg);
+  -o-transform: rotate(-18deg);
 }
 
 /* MEDIA QUERIES */
