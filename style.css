@@ -40,6 +40,10 @@ a:hover {
   color: var(--color-green);
 }
 
+.sub-title {
+  margin: 0;
+}
+
 /* HEADINGS */
 h1,
 h2,
@@ -54,7 +58,7 @@ h1 {
 
 h2 {
   color: var(--color-dark);
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   margin-bottom: 1rem;
   transition: var(--transition-dur);
   -webkit-transition: var(--transition-dur);
@@ -743,6 +747,14 @@ article.post {
   color: rgba(0, 0, 0, 0.2);
   margin-bottom: 0;
   font-weight: 500;
+}
+
+/* ELEMENTOR WIDGETS STYLES */
+
+.title-wrapper .sub-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-pink);
 }
 
 /* MEDIA QUERIES */
