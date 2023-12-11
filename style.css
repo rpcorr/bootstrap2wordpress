@@ -135,7 +135,7 @@ cite span {
 
 .btn.btn-invert {
   color: #fff;
-  padding: 12px 44px;
+  padding: 12px;
   background-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -670,7 +670,7 @@ input[type='text'] {
 /* Subscribe Bar */
 .subscribe-bar {
   background: #111;
-  padding: 30px 0 10px;
+  padding: 30px 0;
 }
 
 .subscribe-bar p {
@@ -683,6 +683,11 @@ input[type='text'] {
   width: 100%;
   overflow: hidden;
   display: inline-block;
+}
+
+.subscribe-bar .container .row {
+  display: flex;
+  align-items: center;
 }
 
 /* Content Section */
@@ -788,6 +793,7 @@ article.post {
   overflow: hidden;
   min-height: 335px;
   padding: 35px 30px 100px;
+  margin-bottom: 20px;
   border-radius: 20px;
   -webkit-border-radius: 20px;
   -moz-border-radius: 20px;
@@ -960,6 +966,12 @@ article.post {
 
 /* MEDIA QUERIES */
 
+@media screen and (max-width: 991px) {
+  .subscribe-bar input {
+    margin-bottom: 10px;
+  }
+}
+
 @media only screen and (max-width: 768px) {
   #top-navigation .top-menu {
     display: none !important;
@@ -970,5 +982,11 @@ article.post {
     opacity: 1;
     visibility: visible;
     display: inline-block;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .subscribe-bar p {
+    margin-bottom: 20px;
   }
 }
