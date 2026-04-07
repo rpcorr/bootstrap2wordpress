@@ -4,7 +4,7 @@
   // submenu dropdown toggler
   if ($('.main-menu li.menu-item-has-children ul').length) {
     $('.main-menu li.menu-item-has-children').append(
-      '<div class="dropdown-btn"><i class="flaticon flaticon-arrow-down-sign-to-navigate"></i></div>'
+      '<div class="dropdown-btn"><i class="flaticon flaticon-arrow-down-sign-to-navigate"></i></div>',
     );
 
     //Dropdown Button
@@ -12,12 +12,12 @@
       'click',
       function () {
         $(this).prev('ul').slideToggle(500);
-      }
+      },
     );
 
     // Disable dropdown parent link
     $(
-      '.main-menu .navigation li.menu-item-has-children > a, .hidden-bar .side-menu li.menu-item-has-children > a'
+      '.main-menu .navigation li.menu-item-has-children > a, .hidden-bar .side-menu li.menu-item-has-children > a',
     ).on('click', function (e) {
       e.preventDefault();
     });
@@ -40,7 +40,7 @@
       'click',
       function () {
         $(this).prev('ul').slideToggle(500);
-      }
+      },
     );
 
     // Menu Toggle button
@@ -53,7 +53,7 @@
       'click',
       function () {
         $('body').removeClass('mobile-menu-visible');
-      }
+      },
     );
   }
 })(jQuery);
