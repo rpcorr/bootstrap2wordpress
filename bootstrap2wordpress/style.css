@@ -452,7 +452,7 @@ input[type='text'] {
 }
 
 .navbar-open {
-  position: relative;
+  position: absolute;
   display: none;
   background-color: unset;
   padding: 0;
