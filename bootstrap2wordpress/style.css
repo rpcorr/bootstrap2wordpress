@@ -1,3 +1,18 @@
+@charset 'UTF-8';
+/*
+Theme Name: Bootstrap to WordPress
+Theme URI: https://bootstrap2wordpress.com
+Author: Brad Hussey
+Author URI: https://www.bradhussey.ca
+Description: Bootstrap to WordPress course Theme
+Requires at least: 4.9.6
+Requires PHP: 5.2.4
+Version: 2.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bootstrap2wordpress
+*/
+
 /* VARIABLES */
 :root {
   --font-sans: 'Inter', Helvetica, sans-serif;
