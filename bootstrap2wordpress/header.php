@@ -10,7 +10,7 @@
 ?>
 
 <!doctype html>
-<html lang="en" dir="ltr">
+<html <?php language_attributes(); ?> dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <title>Bootstrap to WordPress 2.0</title>
@@ -20,47 +20,25 @@
     <?php wp_head(); ?>
     
   </head>
-  <body class="blog">
+  <body <?php body_class(); ?>>
     <div id="top-navigation">
       <div class="container">
         <div class="row justify-content-end">
           <div class="col-md-6">
-            <nav class="main-menu">
-              <ul
-                class="top-menu d-flex flex-row navigation justify-content-end list-unstyled"
-              >
-                <li class="menu-item"><a href="index.html">Home</a></li>
-                <li class="menu-item menu-item-has-children">
-                  <a href="blog.html">Blog</a>
-                  <ul class="sub-menu">
-                    <li class="menu-item">
-                      <a href="index.html">Single Post</a>
-                    </li>
-                    <li class="menu-item"><a href="index.html">Widgets</a></li>
-                    <li class="menu-item"><a href="index.html">Contact</a></li>
-                    <li class="menu-item menu-item-has-children">
-                      <a href="index.html">Blog</a>
-                      <ul class="sub-menu">
-                        <li class="menu-item">
-                          <a href="index.html">Blog</a>
-                        </li>
-                        <li class="menu-item">
-                          <a href="index.html">FAQ</a>
-                        </li>
-                        <li class="menu-item">
-                          <a href="index.html">Contact</a>
-                        </li>
-                      </ul>
-                    </li>
-                  </ul>
-                </li>
-                <li class="menu-item"><a href="widgets.html">Widgets</a></li>
-                <li class="menu-item"><a href="contact.html">Contact</a></li>
-                <li class="menu-item special-menu">
-                  <a href="join.html">Join</a>
-                </li>
-              </ul>
-            </nav>
+
+            <?php
+            
+              wp_nav_menu(
+                array(
+                  'theme_location' => 'primary', // as registered in functions.php
+                  'depth' => 3, // as we set up in our CSS
+                  'container' => 'nav', // html wrapper of the menu ul
+                  'container_class' => 'main-menu', // wrapper class
+                  'menu_class' => 'top-menu d-flex flex-row navigation justify-content-end list-unstyled', // classes of the menu ul tag
+                  'fallback_cb' => false, // fallback function if no menu is assigned to the location
+                )
+              );    
+              ?>
 
             <button type="button" class="navbar-open">
               <i class="mobile-nav-toggler flaticon flaticon-menu"></i>
