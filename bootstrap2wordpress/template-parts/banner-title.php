@@ -3,7 +3,7 @@
  * Title Banner and Subscribe Bar
  *
  * @package bootstrap2wordpress
- * @since 1.0
+ * @since 2.0
  */
 ?>
 
