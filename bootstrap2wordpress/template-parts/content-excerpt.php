@@ -7,15 +7,13 @@
  */
 ?>
 
-<article class="post my-5">
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'post my-5' ); ?>>
     <div class="meta">
-    <span>Sep 24, 2021</span>
+        <span><?php echo get_the_date('M d, Y'); ?></span>
     </div>
-    <h2><a href="#">Blog post title</a></h2>
+    <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
     <p class="excerpt">
-    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic
-    incidunt magnam molestiae eveniet nam quam rerum aut possimus
-    tenetur nihil!
+        <?php force_balance_tags( the_excerpt() ); ?>
     </p>
-    <a href="#" class="read-more">Read the full post -&gt;</a>
+    <a href="<?php the_permalink(); ?>" class="read-more"><?php esc_html_e( 'Read the full post &rarr;', 'bootstrap2wordpress' ); ?></a>
 </article>

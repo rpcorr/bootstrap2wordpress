@@ -32,6 +32,10 @@
                 the_post();
                 get_template_part( 'template-parts/content', 'excerpt' );
               }
+              // pagination
+              b2w_pagination();
+
+
             }  else {
               // no posts found
               get_template_part( 'template-parts/content', 'none' );
