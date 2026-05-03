@@ -101,12 +101,20 @@ h4 {
   font-weight: 700;
 }
 
-.testimonial {
+.testimonial,
+blockquote.wp-block-quote {
   font-family: var(--font-serif);
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   font-style: italic;
-  text-align: center;
+  text-align: left;
   line-height: 1.5;
+  margin: 2em 0 2em 2em;
+}
+
+.testimonial p,
+blockquote.wp-block-quote p {
+  color: rbga(0, 0, 0, 0.6);
+  margin-bottom: 1.5rem;
 }
 
 .testimonial cite {
@@ -709,7 +717,7 @@ input[type='text'] {
 /* Content Section */
 
 .content-area {
-  padding: 100px 0;
+  padding: 60px 0;
 }
 
 /* Post List */
@@ -1010,6 +1018,10 @@ article.post {
 
 .section-call-to-action .sub-title {
   color: var(--color-yellow);
+}
+
+.wp-post-image {
+  margin-bottom: 2rem;
 }
 
 /* MEDIA QUERIES */
