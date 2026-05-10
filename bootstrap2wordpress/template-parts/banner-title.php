@@ -86,8 +86,8 @@
     <div class="row mb-3">
         <div class="col-sm-6">
 
-            <p><?php echo wp_kses_post( get_theme_mod( 'subscribe_text', '<p><strong>Want to save 20% on the course?</strong> Enter your email
-                and we\'ll send you the discount code!</p>' )); ?></p>
+            <p><?php echo wp_kses_post( get_theme_mod( 'b2w_subscribe_text', '<strong>Want to save 20% on the course?</strong> Enter your email
+              and we\'ll send you the discount code!' ) ); ?></p>
         </div>
         <div class="col-sm-6">
         

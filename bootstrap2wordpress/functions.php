@@ -90,3 +90,13 @@ function b2w_pagination() {
     $links .= '</nav>';
     echo wp_kses_post( $links );
 }
+
+
+/**
+ * Theme Customizer
+ */
+$customizer_file = get_template_directory() . '/assets/inc/customizer-b2w.php';
+
+if ( file_exists( $customizer_file ) ) {
+	require_once $customizer_file;
+}
