@@ -93,6 +93,141 @@ function b2w_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Section Pre-Footer CTA
+	$wp_customize->add_section(
+		'b2w_call_to_action_section',
+		array(
+			'title'    => __( 'Call to Action', 'bootstrap2wordpress' ),
+			'description' => __( 'This is the Call to Action Card', 'bootstrap2wordpress'),
+			'priority' => 50,
+			'panel'    => 'b2w_theme_options',
+		)
+	);
+
+	/**
+	 * CTA Pre Heading Setting
+	 */
+	$wp_customize->add_setting(
+		'b2w_cta_pre_heading',
+		array(
+			'default'           => 'Join the course',
+			'sanitize_callback' => 'sanitize_text_field',
+			'transport'         => 'postMessage',
+		)
+	);
+
+	$wp_customize->add_control(
+		'b2w_cta_pre_heading',
+		array(
+			'label'   => __( 'CTA Pre Heading', 'bootstrap2wordpress' ),
+			'section' => 'b2w_call_to_action_section',
+			'type'    => 'text',
+		)
+	);
+
+	$wp_customize->selective_refresh->add_partial(
+		'b2w_cta_pre_heading',
+		array(
+			'selector' => '.footer-calltoaction .sub-title',
+			'render_callback' => function () {
+				return esc_html( get_theme_mod( 'b2w_cta_pre_heading' ) );
+			},
+		)
+	);
+
+	/**
+	 * CTA Heading Setting
+	 */
+	$wp_customize->add_setting(
+		'b2w_cta_heading',
+		array(
+			'default'           => 'Bootstrap to WordPress 2.0',
+			'sanitize_callback' => 'sanitize_text_field',
+			'transport'         => 'postMessage',
+		)
+	);
+
+	$wp_customize->add_control(
+		'b2w_cta_heading',
+		array(
+			'label'   => __( 'CTA Heading', 'bootstrap2wordpress' ),
+			'section' => 'b2w_call_to_action_section',
+			'type'    => 'text',
+		)
+	);
+
+	$wp_customize->selective_refresh->add_partial(
+		'b2w_cta_heading',
+		array(
+			'selector' => '.footer-calltoaction h2',
+			'render_callback' => function () {
+				return esc_html( get_theme_mod( 'b2w_cta_heading' ) );
+			},
+		)
+	);
+
+	/**
+	 * CTA Text Setting
+	 */
+	$wp_customize->add_setting(
+		'b2w_cta_text',
+		array(
+			'default'           => 'Learn how to design and build custom, beautiful & responsive WordPress websites and themes for beginners in 2023 and beyond!',
+			'sanitize_callback' => 'wp_kses_post',
+			'transport'         => 'postMessage',
+		)
+	);
+
+	$wp_customize->add_control(
+		'b2w_cta_text',
+		array(
+			'label'   => __( 'CTA Description Text', 'bootstrap2wordpress' ),
+			'section' => 'b2w_call_to_action_section',
+			'type'    => 'textarea',
+		)
+	);
+
+	$wp_customize->selective_refresh->add_partial(
+		'b2w_cta_text',
+		array(
+			'selector' => '.footer-calltoaction p:not(.sub-title)',
+			'render_callback' => function () {
+				return wp_kses_post( get_theme_mod( 'b2w_cta_text' ) );
+			},
+		)
+	);
+
+	/**
+	 * CTA Button Text Setting
+	 */
+	$wp_customize->add_setting(
+		'b2w_cta_button_text',
+		array(
+			'default'           => 'Join Now',
+			'sanitize_callback' => 'sanitize_text_field',
+			'transport'         => 'postMessage',
+		)
+	);
+
+	$wp_customize->add_control(
+		'b2w_cta_button_text',
+		array(
+			'label'   => __( 'CTA Button Text', 'bootstrap2wordpress' ),
+			'section' => 'b2w_call_to_action_section',
+			'type'    => 'text',
+		)
+	);
+
+	$wp_customize->selective_refresh->add_partial(
+		'b2w_cta_button_text',
+		array(
+			'selector' => '.footer-calltoaction .btn',
+			'render_callback' => function () {
+				return esc_html( get_theme_mod( 'b2w_cta_button_text' ) );
+			},
+		)
+	);
+
 	/**
 	 * Footer Section
 	 */
@@ -101,7 +236,7 @@ function b2w_customize_register( $wp_customize ) {
 		array(
 			'title'    => __( 'Footer', 'bootstrap2wordpress' ),
 			'description' => __( 'This is the footer section', 'bootstrap2wordpress'),
-			'priority' => 50,
+			'priority' => 60,
 			'panel'    => 'b2w_theme_options',
 		)
 	);
@@ -133,6 +268,7 @@ function b2w_customize_register( $wp_customize ) {
 			},
 		)
 	);
+
 }
 
 add_action( 'customize_register', 'b2w_customize_register' );
