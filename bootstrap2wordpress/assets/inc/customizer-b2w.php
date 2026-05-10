@@ -54,6 +54,16 @@ function b2w_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->selective_refresh->add_partial(
+		'b2w_subscribe_text',
+		array(
+			'selector'        => '.subscribe-bar .col-sm-6:first-child',
+			'render_callback' => function () {
+				return wp_kses_post( get_theme_mod( 'b2w_subscribe_text' ) );
+			},
+		)
+	);
+
 	$wp_customize->add_setting(
 		'subscribe_form',
 		array(
@@ -70,6 +80,16 @@ function b2w_customize_register( $wp_customize ) {
 			'description' => __( 'Please enter HTML code here for your opt-in form.', 'bootstrap2wordpress' ),
 			'section'     => 'b2w_subscribe_section',
 			'language'	  => 'html'
+		)
+	);
+
+	$wp_customize->selective_refresh->add_partial(
+		'subscribe_form',
+		array(
+			'selector'        => '.subscribe-bar .col-sm-6:last-child',
+			'render_callback' => function () {
+				return wp_kses_post( get_theme_mod( 'subscribe_form' ) );
+			},
 		)
 	);
 
@@ -91,7 +111,7 @@ function b2w_customize_register( $wp_customize ) {
 		array(
 			'default'           => 'Copyright Ronan Corr Web Agency',
 			'sanitize_callback' => 'wp_kses_post',
-			'transport'         => 'refresh',
+			'transport'			=> 'postMessage'
 		)
 	);
 
@@ -101,6 +121,16 @@ function b2w_customize_register( $wp_customize ) {
 			'label'   => esc_html__( 'Footer Copyright Text', 'bootstrap2wordpress' ),
 			'section' => 'b2w_footer_section',
 			'type'    => 'text',
+		)
+	);
+
+	$wp_customize->selective_refresh->add_partial(
+		'b2w_footer_text',
+		array(
+			'selector'        => '.copyright',
+			'render_callback' => function () {
+				return get_theme_mod( 'b2w_footer_text' );
+			},
 		)
 	);
 }
