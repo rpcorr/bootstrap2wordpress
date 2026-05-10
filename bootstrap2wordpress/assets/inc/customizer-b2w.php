@@ -36,7 +36,7 @@ function b2w_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'b2w_subscribe_text',
 		array(
-			'default'           => '<p><strong>Want to save 20% on the course?</strong> Enter your email and we\'ll send you the discount code!</p>',
+			'default'           => '<strong>Want to save 20% on the course?</strong> Enter your email and we\'ll send you the discount code!',
 			'sanitize_callback' => 'wp_kses_post',
 			'transport'         => 'refresh',
 		)
@@ -53,6 +53,25 @@ function b2w_customize_register( $wp_customize ) {
 			'type'    => 'textarea',
 		)
 	);
+
+	$wp_customize->add_setting(
+	'subscribe_form',
+	array(
+		'default'           => '<form class="" action="index.html" method="post"><div class="row"><div class="col-lg-8"><input type="text" name="email" value="" /></div><div class="col-lg-4"><button type="button" class="btn btn-invert m-0">Subscribe</button></div></div></form>',
+		'sanitize_callback' => 'wp_kses_post',
+		'transport'         => 'refresh',
+	)
+);
+
+$wp_customize->add_control(
+	'subscribe_form',
+	array(
+		'label'       => __( 'Subscribe Form HTML', 'bootstrap2wordpress' ),
+		'description' => __( 'Please enter HTML code here for your opt-in form.', 'bootstrap2wordpress' ),
+		'section'     => 'b2w_subscribe_section',
+		'language'	  => 'html'
+	)
+);
 
 }
 
