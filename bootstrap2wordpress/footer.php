@@ -15,7 +15,7 @@
         </div>
       </div>
       <div class="copyright text-center">
-        <p>&copy; Copyright Ronan Corr Web Agency</p>
+        <p>&copy; <?php echo wp_kses_post( get_theme_mod( 'b2w_footer_text', 'Copyright Ronan Corr Web Agency' ) ); ?></p>
       </div>
     </footer>
 

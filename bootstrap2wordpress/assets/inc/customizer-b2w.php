@@ -55,24 +55,54 @@ function b2w_customize_register( $wp_customize ) {
 	);
 
 	$wp_customize->add_setting(
-	'subscribe_form',
-	array(
-		'default'           => '<form class="" action="index.html" method="post"><div class="row"><div class="col-lg-8"><input type="text" name="email" value="" /></div><div class="col-lg-4"><button type="button" class="btn btn-invert m-0">Subscribe</button></div></div></form>',
-		'sanitize_callback' => 'wp_kses_post',
-		'transport'         => 'refresh',
-	)
-);
+		'subscribe_form',
+		array(
+			'default'           => '<form class="" action="index.html" method="post"><div class="row"><div class="col-lg-8"><input type="text" name="email" value="" /></div><div class="col-lg-4"><button type="button" class="btn btn-invert m-0">Subscribe</button></div></div></form>',
+			'sanitize_callback' => 'wp_kses_post',
+			'transport'         => 'refresh',
+		)
+	);
 
-$wp_customize->add_control(
-	'subscribe_form',
-	array(
-		'label'       => __( 'Subscribe Form HTML', 'bootstrap2wordpress' ),
-		'description' => __( 'Please enter HTML code here for your opt-in form.', 'bootstrap2wordpress' ),
-		'section'     => 'b2w_subscribe_section',
-		'language'	  => 'html'
-	)
-);
+	$wp_customize->add_control(
+		'subscribe_form',
+		array(
+			'label'       => __( 'Subscribe Form HTML', 'bootstrap2wordpress' ),
+			'description' => __( 'Please enter HTML code here for your opt-in form.', 'bootstrap2wordpress' ),
+			'section'     => 'b2w_subscribe_section',
+			'language'	  => 'html'
+		)
+	);
 
+	/**
+	 * Footer Section
+	 */
+	$wp_customize->add_section(
+		'b2w_footer_section',
+		array(
+			'title'    => __( 'Footer', 'bootstrap2wordpress' ),
+			'description' => __( 'This is the footer section', 'bootstrap2wordpress'),
+			'priority' => 50,
+			'panel'    => 'b2w_theme_options',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'b2w_footer_text',
+		array(
+			'default'           => 'Copyright Ronan Corr Web Agency',
+			'sanitize_callback' => 'wp_kses_post',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		'b2w_footer_text',
+		array(
+			'label'   => esc_html__( 'Footer Copyright Text', 'bootstrap2wordpress' ),
+			'section' => 'b2w_footer_section',
+			'type'    => 'text',
+		)
+	);
 }
 
 add_action( 'customize_register', 'b2w_customize_register' );
