@@ -205,6 +205,20 @@ final class B2W_Elementor_Extension {
     }
 
 
+    /**
+     * Adding a custom category
+     */
+
+    public function add_elementor_widget_categories($elements_manager) {
+
+        $elements_manager->add_category (
+            'b2w_category',
+            [
+                'title' => __('Bootstrap to WordPress', 'plugin-b2w'),
+                'icon' => 'eicon-nerd',
+            ]
+        );
+    }
 
 
     /**
