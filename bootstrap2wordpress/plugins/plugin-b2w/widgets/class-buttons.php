@@ -18,7 +18,7 @@ class B2w_Buttons_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_keywords() {
-        return [ 'b2w', 'button', 'link', 'ui', 'cta' ];
+        return [ 'b2w', 'button', 'link', 'ui', 'cta', 'happy' ];
     }
 
 	public function get_categories() {
