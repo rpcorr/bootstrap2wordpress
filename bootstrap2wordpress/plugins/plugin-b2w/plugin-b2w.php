@@ -313,7 +313,7 @@ final class B2W_Elementor_Extension {
         // Includes Widget Files
 
         require_once( __DIR__ . '/widgets/class-buttons.php' );
-        //require_once( __DIR__ . '/widgets/class-title.php' );
+        require_once( __DIR__ . '/widgets/class-title.php' );
         //require_once( __DIR__ . '/widgets/class-colour-link.php' );
         //require_once( __DIR__ . '/widgets/class-info-text-card.php' );
         //require_once( __DIR__ . '/widgets/class-calltoaction.php' );
