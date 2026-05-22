@@ -234,6 +234,14 @@ input[type='text'] {
   margin-right: 0;
 }
 
+.main-menu .navigation > li:last-child a {
+  color: var(--color-yellow);
+}
+
+.main-menu .navigation > li:last-child a:hover {
+  opacity: 0.8;
+}
+
 .main-menu .navigation > li:hover > a,
 .main-menu .navigation > li.current > a {
   opacity: 1;
