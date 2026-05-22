@@ -76,7 +76,7 @@ class B2w_Buttons_Widget extends \Elementor\Widget_Base {
             ],
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'button_align',
             [
                 'label' => __( 'Alignment', 'plugin-b2w'),
@@ -100,6 +100,7 @@ class B2w_Buttons_Widget extends \Elementor\Widget_Base {
 
                 ],
 
+                'devices' => [ 'desktop', 'tablet', 'mobile'],
                 'default' => 'text-start',
                 'toggle' => true,
 
